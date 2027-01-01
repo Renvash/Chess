@@ -1,0 +1,805 @@
+{
+  "version": "1.0.0",
+  "openings": [
+    {
+      "id": "sicilian-najdorf",
+      "name": "Sicilian Najdorf",
+      "eco": "B90–B99",
+      "side": "black",
+      "risk": 4,
+      "aggression": "Razor-Sharp",
+      "unlocked": true,
+      "tagline": "Play for a win from move five by stopping b5 jumps and launching a queenside storm.",
+      "previewFen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "lichessNote": "Verify deeper theory with the Lichess Opening Explorer.",
+      "planReminder": [
+        "Stop Nb5 and Bb5 with ...a6, then prepare queenside counterplay with ...b5.",
+        "Against aggressive kingside setups, count the race: attack the c3 knight and c-file fast.",
+        "Don't panic about the d5 hole — keep pieces active so ...d5 or ...Nb6/...Nc5 stays ready."
+      ],
+      "bigIdea": {
+        "paragraphs": [
+          "Black plays for a win from move 5. The humble move ...a6 stops White's knight and bishop from jumping to b5, and it prepares the queenside expansion ...b5.",
+          "You get the classic Sicilian pawn structure: your d6 pawn fights White's e4 pawn for control of the centre, while your c-file stays open for your rooks.",
+          "In the sharpest lines, both kings castle on opposite sides. White charges at your king on the kingside, and you storm back on the queenside.",
+          "Risk is 4 out of 5 flames. It is sharp and rewards understanding, not autopilot — if you drift, White's attack lands first."
+        ],
+        "famousPlayers": [
+          "Bobby Fischer",
+          "Garry Kasparov",
+          "Maxime Vachier-Lagrave",
+          "Anish Giri",
+          "Viswanathan Anand"
+        ],
+        "reward": "Real winning chances with Black, an unbalanced fight, and a flexible setup that works against almost every White system.",
+        "cost": "Less margin for lazy moves. Ignoring White's kingside pawn storm or grabbing a careless pawn can end the game quickly.",
+        "analogy": "Think of the Najdorf like a counter-puncher in boxing. You slip the early jab with ...a6, keep your guard tight in the middle, and wait to launch a fierce hook straight into White's ribs on the queenside."
+      },
+      "mainLine": {
+        "title": "English Attack (...e5 Variation)",
+        "subtitle": "The modern benchmark line: opposite-side castling and an all-out race.",
+        "raceNote": "The race is the whole lesson: when both sides castle opposite ways, count who arrives first. White pushes g4–g5 and f4 on the kingside; Black pushes ...b5–b4 and ...a5 on the queenside.",
+        "phases": [
+          { "id": "setup", "label": "1–5. Reach the Najdorf", "startPly": 1, "endPly": 10 },
+          { "id": "english", "label": "6–10. English Attack", "startPly": 11, "endPly": 20 },
+          { "id": "race", "label": "11–14. Start the Race", "startPly": 21, "endPly": 28 }
+        ],
+        "moves": [
+          {
+            "san": "e4",
+            "comment": "White takes the centre and opens lines for the bishop and queen.",
+            "ideaTag": "Centre",
+            "phase": "setup",
+            "arrows": [{ "from": "e4", "to": "d5", "color": "amber" }],
+            "highlights": [{ "square": "e4", "color": "amber" }]
+          },
+          {
+            "san": "c5",
+            "comment": "Black fights for d4 from the side. This creates an unbalanced game.",
+            "ideaTag": "Asymmetry",
+            "phase": "setup",
+            "arrows": [{ "from": "c5", "to": "d4", "color": "green" }],
+            "highlights": [{ "square": "d4", "color": "green" }]
+          },
+          {
+            "san": "Nf3",
+            "comment": "Develops and threatens d4.",
+            "ideaTag": "Development",
+            "phase": "setup",
+            "arrows": [{ "from": "f3", "to": "d4", "color": "amber" }]
+          },
+          {
+            "san": "d6",
+            "comment": "Supports ...Nf6 and keeps e5 under control.",
+            "ideaTag": "Control",
+            "phase": "setup",
+            "arrows": [{ "from": "d6", "to": "e5", "color": "green" }]
+          },
+          {
+            "san": "d4",
+            "comment": "White opens the centre.",
+            "ideaTag": "Break",
+            "phase": "setup",
+            "arrows": [{ "from": "d4", "to": "c5", "color": "amber" }]
+          },
+          {
+            "san": "cxd4",
+            "comment": "Black trades a flank pawn for White's centre pawn.",
+            "ideaTag": "Trade",
+            "phase": "setup",
+            "highlights": [{ "square": "d4", "color": "green" }]
+          },
+          {
+            "san": "Nxd4",
+            "comment": "White recaptures with the knight in the middle of the board.",
+            "ideaTag": "Centralize",
+            "phase": "setup"
+          },
+          {
+            "san": "Nf6",
+            "comment": "The knight attacks e4 immediately, making White respond.",
+            "ideaTag": "Tempo",
+            "phase": "setup",
+            "arrows": [{ "from": "f6", "to": "e4", "color": "green" }],
+            "highlights": [{ "square": "e4", "color": "red" }]
+          },
+          {
+            "san": "Nc3",
+            "comment": "White defends e4 and develops.",
+            "ideaTag": "Defend",
+            "phase": "setup",
+            "arrows": [{ "from": "c3", "to": "e4", "color": "amber" }]
+          },
+          {
+            "san": "a6",
+            "comment": "The Najdorf move. It stops Nb5 and Bb5, and prepares ...b5.",
+            "ideaTag": "Najdorf",
+            "phase": "setup",
+            "arrows": [
+              { "from": "a6", "to": "b5", "color": "green" },
+              { "from": "b7", "to": "b5", "color": "blue" }
+            ],
+            "highlights": [{ "square": "b5", "color": "green" }]
+          },
+          {
+            "san": "Be3",
+            "comment": "White's English Attack setup: controls the a7–g1 diagonal before f3, Qd2, O-O-O and g4.",
+            "ideaTag": "English Attack",
+            "phase": "english",
+            "arrows": [{ "from": "e3", "to": "b6", "color": "amber" }]
+          },
+          {
+            "san": "e5",
+            "comment": "Kicks the d4 knight and takes space in the centre. This is the modern way to play it.",
+            "ideaTag": "Space",
+            "phase": "english",
+            "arrows": [{ "from": "e5", "to": "d4", "color": "green" }],
+            "highlights": [{ "square": "d5", "color": "red" }]
+          },
+          {
+            "san": "Nb3",
+            "comment": "The knight retreats away from the centre push.",
+            "ideaTag": "Retreat",
+            "phase": "english"
+          },
+          {
+            "san": "Be6",
+            "comment": "Develops, and hits the b3 knight and a2 pawn down the diagonal.",
+            "ideaTag": "Active Bishop",
+            "phase": "english",
+            "arrows": [
+              { "from": "e6", "to": "b3", "color": "green" },
+              { "from": "e6", "to": "a2", "color": "blue" }
+            ]
+          },
+          {
+            "san": "f3",
+            "comment": "Supports e4 and prepares Qd2 and g4.",
+            "ideaTag": "Support",
+            "phase": "english",
+            "arrows": [
+              { "from": "f3", "to": "e4", "color": "amber" },
+              { "from": "g2", "to": "g4", "color": "red" }
+            ]
+          },
+          {
+            "san": "Be7",
+            "comment": "Develops and prepares castling.",
+            "ideaTag": "Safety",
+            "phase": "english"
+          },
+          {
+            "san": "Qd2",
+            "comment": "White connects the rooks for O-O-O.",
+            "ideaTag": "Connect",
+            "phase": "english",
+            "arrows": [{ "from": "e1", "to": "c1", "color": "amber" }]
+          },
+          {
+            "san": "O-O",
+            "comment": "Black tucks the king away early.",
+            "ideaTag": "Castle",
+            "phase": "english"
+          },
+          {
+            "san": "O-O-O",
+            "comment": "Opposite-side castling — the green light for both sides to attack.",
+            "ideaTag": "Race On",
+            "phase": "english",
+            "arrows": [
+              { "from": "g2", "to": "g5", "color": "red" },
+              { "from": "b7", "to": "b4", "color": "green" }
+            ]
+          },
+          {
+            "san": "Nbd7",
+            "comment": "Develops flexibly. This knight heads for b6 or c5 to hit the queenside.",
+            "ideaTag": "Flexible",
+            "phase": "english",
+            "arrows": [
+              { "from": "d7", "to": "b6", "color": "green" },
+              { "from": "d7", "to": "c5", "color": "blue" }
+            ]
+          },
+          {
+            "san": "g4",
+            "comment": "White starts the kingside pawn storm.",
+            "ideaTag": "Storm",
+            "phase": "race",
+            "arrows": [{ "from": "g4", "to": "g5", "color": "red" }]
+          },
+          {
+            "san": "b5",
+            "comment": "Black starts the queenside pawn storm right back.",
+            "ideaTag": "Counter-Storm",
+            "phase": "race",
+            "arrows": [{ "from": "b5", "to": "b4", "color": "green" }]
+          },
+          {
+            "san": "g5",
+            "comment": "g5 kicks the f6 knight away from its comfy post.",
+            "ideaTag": "Tempo",
+            "phase": "race",
+            "arrows": [{ "from": "g5", "to": "f6", "color": "red" }],
+            "highlights": [{ "square": "f6", "color": "red" }]
+          },
+          {
+            "san": "b4",
+            "comment": "Counter-attack! Instead of panicking, ...b4 kicks the c3 knight right back.",
+            "ideaTag": "Counter-Punch",
+            "phase": "race",
+            "arrows": [{ "from": "b4", "to": "c3", "color": "green" }],
+            "highlights": [{ "square": "c3", "color": "amber" }]
+          },
+          {
+            "san": "Ne2",
+            "comment": "White's knight retreats to stay safe and eye the kingside.",
+            "ideaTag": "Retreat",
+            "phase": "race"
+          },
+          {
+            "san": "Ne8",
+            "comment": "Black's knight drops back safely too. It stays ready to jump to c7 or stay solid.",
+            "ideaTag": "Regroup",
+            "phase": "race"
+          },
+          {
+            "san": "f4",
+            "comment": "White keeps pushing pawns to pry open the kingside.",
+            "ideaTag": "Attack",
+            "phase": "race",
+            "arrows": [
+              { "from": "f4", "to": "f5", "color": "red" },
+              { "from": "g5", "to": "g6", "color": "red" }
+            ]
+          },
+          {
+            "san": "a5",
+            "comment": "Black keeps rolling on the queenside — the race is officially on!",
+            "ideaTag": "The Race",
+            "phase": "race",
+            "arrows": [
+              { "from": "a5", "to": "a4", "color": "green" },
+              { "from": "b4", "to": "b3", "color": "green" },
+              { "from": "f4", "to": "f5", "color": "red" },
+              { "from": "h2", "to": "h5", "color": "red" }
+            ],
+            "highlights": [
+              { "square": "b3", "color": "green", "label": "Target" },
+              { "square": "e6", "color": "amber", "label": "Hit" }
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "summary": "Your d6 and e5 pawns leave the d5 square looking empty, like an open parking spot — so your pieces guard it while you attack White's queenside and wait for the right moment to break with ...d5.",
+        "structureFen": "r2qnrk1/3nbppp/3pb3/p3p1P1/1p2PP2/1N2B3/PPPQN2P/2KR1B1R w - - 0 15",
+        "pawnStructureTitle": "The Najdorf ...e5 Shell",
+        "pawnStructurePoints": [
+          "Black has pawns on d6 and e5 — the d5 square is a hole, so Black's pieces (especially the e6 bishop and d7 knight) keep an eye on it.",
+          "Your d6 pawn holds back e5-breaks while waiting for the classic ...d5 freeing break.",
+          "Your queenside pawns (...a5 and ...b4) march straight at White's castled king."
+        ],
+        "piecePlacement": [
+          {
+            "piece": "Queen's Knight",
+            "square": "d7 → b6 / c5",
+            "reason": "Pressures c4, targets the b3 knight, and supports ...d5 or ...a4."
+          },
+          {
+            "piece": "Light-Squared Bishop",
+            "square": "e6",
+            "reason": "Directly eyes b3 and a2, and can trade off if White gets annoying on d5."
+          },
+          {
+            "piece": "Dark-Squared Bishop",
+            "square": "e7",
+            "reason": "Solid shield for the king, covers g5 and f6, supports ...d5 later."
+          },
+          {
+            "piece": "Rooks & Queen",
+            "square": "Rc8 & Qc7",
+            "reason": "Aim straight down the open c-file at White's king and c2 pawn."
+          }
+        ],
+        "pawnBreaks": [
+          {
+            "move": "...b5–b4",
+            "side": "black",
+            "goal": "Kick the c3 knight, loosen e4, and open lines against White's castled king.",
+            "arrows": [{ "from": "b4", "to": "c3", "color": "green" }]
+          },
+          {
+            "move": "...d5",
+            "side": "black",
+            "goal": "The big central break. If you pull this off safely, your pieces explode to life.",
+            "arrows": [
+              { "from": "d6", "to": "d5", "color": "green" },
+              { "from": "d5", "to": "e4", "color": "blue" }
+            ]
+          },
+          {
+            "move": "g4–g5 / h4–h5",
+            "side": "white",
+            "goal": "Chase the f6 knight and crack open the g-file and h-file toward Black's king.",
+            "arrows": [
+              { "from": "g5", "to": "g6", "color": "red" },
+              { "from": "h2", "to": "h5", "color": "red" }
+            ]
+          }
+        ],
+        "blackWants": [
+          "Push ...b5–b4 and ...a5 to smash open the queenside.",
+          "Bring the rook to c8 and queen to c7 for c-file pressure.",
+          "Use ...Nb6 or ...Nc5 to activate the knight.",
+          "Land the big ...d5 central break when White overreaches."
+        ],
+        "whiteWants": [
+          "March g4–g5 to chase away the f6 defender.",
+          "Follow up with h4–h5 or f4–f5 to open files on the kingside.",
+          "Drop a knight into the d5 hole with Nd5 tactics.",
+          "Keep Black's queen stuck or passive."
+        ],
+        "arrows": [
+          { "from": "a5", "to": "a4", "color": "green" },
+          { "from": "b4", "to": "b3", "color": "green" },
+          { "from": "g5", "to": "f6", "color": "red" },
+          { "from": "f4", "to": "f5", "color": "red" }
+        ],
+        "highlights": [
+          { "square": "d5", "color": "amber", "label": "Hole" },
+          { "square": "b3", "color": "green", "label": "Target" }
+        ]
+      },
+      "branchBaseMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6"],
+      "branches": [
+        {
+          "id": "be3",
+          "opponentMove": "Be3",
+          "opponentMoveLabel": "6.Be3 (English Attack)",
+          "setupLabel": "Most popular modern try",
+          "replyMoves": ["e5", "Nb3", "Be6"],
+          "ruleOfThumb": "Kick the knight, take the centre.",
+          "explanation": "Hit the d4 knight right away with 6...e5 (or play 6...e6 if you prefer slower ...b5 ideas). Then develop your bishop actively to e6.",
+          "difficulty": "Core",
+          "arrows": [
+            { "from": "e5", "to": "d4", "color": "green" },
+            { "from": "e6", "to": "b3", "color": "blue" }
+          ]
+        },
+        {
+          "id": "bg5",
+          "opponentMove": "Bg5",
+          "opponentMoveLabel": "6.Bg5 (Classic Main Line)",
+          "setupLabel": "Sharpest pin on f6",
+          "replyMoves": ["e6", "f4", "Be7", "Qf3", "Qc7", "O-O-O", "Nbd7"],
+          "ruleOfThumb": "Solid ...e6, castle short, counter on the queenside.",
+          "explanation": "Avoid leaving the diagonal loose — meet 6.Bg5 with the rock-solid 6...e6, then develop ...Be7, ...Qc7, and ...Nbd7.",
+          "difficulty": "Core",
+          "advancedNote": "Advanced option: after 6.Bg5 e6 7.f4, the Poisoned Pawn line (7...Qb6 8.Qd2 Qxb2 9.Rb1 Qa3) is super sharp and demands deep theory. Learn the solid ...Be7 setup first.",
+          "arrows": [{ "from": "g5", "to": "f6", "color": "red" }]
+        },
+        {
+          "id": "be2",
+          "opponentMove": "Be2",
+          "opponentMoveLabel": "6.Be2 (Classical / Opocensky)",
+          "setupLabel": "Quiet kingside castling",
+          "replyMoves": ["e5", "Nb3", "Be7", "O-O", "O-O", "Be3", "Be6"],
+          "ruleOfThumb": "Calm setup, play ...Be6, ...Nbd7, ...b5 when ready.",
+          "explanation": "No rush here. Claim central space with 6...e5, develop comfortably, castle, and only push ...b5 once your pieces are out.",
+          "difficulty": "Solid",
+          "arrows": [{ "from": "e5", "to": "d4", "color": "green" }]
+        },
+        {
+          "id": "bc4",
+          "opponentMove": "Bc4",
+          "opponentMoveLabel": "6.Bc4 (Sozin / Fischer-Sozin)",
+          "setupLabel": "Targets f7 and e6",
+          "replyMoves": ["e6", "O-O", "Be7", "Bb3", "O-O"],
+          "ruleOfThumb": "Solid, then ...Nc6, ...Bd7, ...Qc7, ...Rfc8.",
+          "explanation": "Don't play ...e5 here because Bc4 eyes f7 and weakens d5. Blunt the bishop immediately with 6...e6, then castle and build up on the queenside.",
+          "difficulty": "Solid",
+          "arrows": [
+            { "from": "c4", "to": "f7", "color": "red" },
+            { "from": "e6", "to": "d5", "color": "green" }
+          ]
+        },
+        {
+          "id": "f4",
+          "opponentMove": "f4",
+          "opponentMoveLabel": "6.f4 (Aggressive f4)",
+          "setupLabel": "Direct e5 threat",
+          "replyMoves": ["e6", "Qf3", "Qc7", "Be3", "Nc6"],
+          "ruleOfThumb": "Meet the f4 setup with ...e6, ...Qc7, ...Be7, ...Nc6.",
+          "explanation": "6...e6 keeps e5 shut down (6...e5 is also playable, though sharper). Develop smoothly with ...Qc7 and ...Nc6.",
+          "difficulty": "Core",
+          "arrows": [{ "from": "f4", "to": "e5", "color": "amber" }]
+        },
+        {
+          "id": "h3",
+          "opponentMove": "h3",
+          "opponentMoveLabel": "6.h3 (Adams Attack)",
+          "setupLabel": "Prepares a sneaky g4",
+          "replyMoves": ["e5", "Nb3", "Be6"],
+          "ruleOfThumb": "Keep it simple, take the centre.",
+          "explanation": "White prepares g4 while stopping ...Ng4. Just take the centre with 6...e5 and develop ...Be6, ...Nbd7, and ...Be7.",
+          "difficulty": "Solid",
+          "arrows": [{ "from": "e5", "to": "d4", "color": "green" }]
+        },
+        {
+          "id": "f3",
+          "opponentMove": "f3",
+          "opponentMoveLabel": "6.f3 (Flexible English)",
+          "setupLabel": "Transposes toward Be3 lines",
+          "replyMoves": ["e5", "Nb3", "Be6", "Be3"],
+          "ruleOfThumb": "Take the centre, develop, keep the structure.",
+          "explanation": "White keeps options open before committing the bishop. Reply just like the English Attack: 6...e5, ...Be6, and keep your setup tidy.",
+          "difficulty": "Solid",
+          "arrows": [{ "from": "e5", "to": "d4", "color": "green" }]
+        }
+      ],
+      "traps": [
+        {
+          "id": "poisoned-pawn-queen-trap",
+          "title": "The Poisoned Pawn Queen Trap",
+          "subtitle": "Why grabbing b2 blindly can lose your queen on the spot.",
+          "difficulty": "Advanced",
+          "setupSummary": "In the 6.Bg5 Poisoned Pawn (7...Qb6), taking b2 is safe ONLY if White allows ...Qa3 (like after 8.Qd2 Qxb2 9.Rb1 Qa3). If White plays 8.a3 instead, grabbing b2 traps your queen.",
+          "moves": [
+            { "san": "e4", "comment": "Standard opening moves to reach the Najdorf." },
+            { "san": "c5", "comment": "Black enters the Sicilian." },
+            { "san": "Nf3", "comment": "Develops." },
+            { "san": "d6", "comment": "Supports ...Nf6." },
+            { "san": "d4", "comment": "Opens the centre." },
+            { "san": "cxd4", "comment": "Trades into the Open Sicilian." },
+            { "san": "Nxd4", "comment": "Recaptures." },
+            { "san": "Nf6", "comment": "Attacks e4." },
+            { "san": "Nc3", "comment": "Defends e4." },
+            { "san": "a6", "comment": "The Najdorf move." },
+            { "san": "Bg5", "comment": "White plays the sharpest 6th move." },
+            { "san": "e6", "comment": "Solid reply, opening the queen diagonal." },
+            { "san": "f4", "comment": "White expands aggressively." },
+            {
+              "san": "Qb6",
+              "comment": "The Poisoned Pawn challenge: hits b2 and puts pressure on d4.",
+              "arrows": [{ "from": "b6", "to": "b2", "color": "green" }]
+            },
+            {
+              "san": "a3",
+              "comment": "Looks sloppy — b2 is hanging! Don't take it on autopilot.",
+              "highlights": [{ "square": "b2", "color": "red", "label": "Poison" }]
+            },
+            {
+              "san": "Qxb2",
+              "comment": "Trap sprung! Black grabs the pawn, forgetting White's pieces cover every exit."
+            },
+            {
+              "san": "Na4",
+              "comment": "The queen is completely trapped! Every single square loses her (for example, ...Qb5 Bxb5, ...Qxa3 Rxa3, ...Qb6 Nxb6, ...Qc3+ Nxc3).",
+              "arrows": [
+                { "from": "a4", "to": "b2", "color": "red" },
+                { "from": "f1", "to": "b5", "color": "amber" }
+              ],
+              "highlights": [
+                { "square": "b2", "color": "red", "label": "Trapped" },
+                { "square": "b5", "color": "amber" },
+                { "square": "a3", "color": "amber" }
+              ]
+            }
+          ],
+          "takeaway": "Never grab the b2 pawn just because it looks free. Every single escape square for the queen can vanish in one knight jump."
+        },
+        {
+          "id": "nd5-central-clamp",
+          "title": "The Nd5 Central Strike",
+          "subtitle": "What happens when Black leaves the d5 square unguarded.",
+          "difficulty": "Core",
+          "setupSummary": "In the English Attack, White dreams of jumping a knight into d5. When Black retreats carelessly to h5, White steps straight into d5 with a powerful bind.",
+          "moves": [
+            { "san": "e4", "comment": "Main line English Attack setup." },
+            { "san": "c5", "comment": "Sicilian Defense." },
+            { "san": "Nf3", "comment": "Develops." },
+            { "san": "d6", "comment": "Controls e5." },
+            { "san": "d4", "comment": "Opens the centre." },
+            { "san": "cxd4", "comment": "Trades." },
+            { "san": "Nxd4", "comment": "Recaptures." },
+            { "san": "Nf6", "comment": "Hits e4." },
+            { "san": "Nc3", "comment": "Defends e4." },
+            { "san": "a6", "comment": "Najdorf move." },
+            { "san": "Be3", "comment": "English Attack." },
+            { "san": "e5", "comment": "Takes the centre, leaving d5 empty." },
+            { "san": "Nb3", "comment": "Knight drops back." },
+            { "san": "Be6", "comment": "Develops." },
+            { "san": "f3", "comment": "Solidifies e4." },
+            { "san": "Be7", "comment": "Prepares castling." },
+            { "san": "Qd2", "comment": "Prepares O-O-O." },
+            { "san": "O-O", "comment": "Black castles." },
+            { "san": "O-O-O", "comment": "Opposite-side castling." },
+            { "san": "Nbd7", "comment": "Develops flexibly." },
+            { "san": "g4", "comment": "White launches the storm." },
+            { "san": "b5", "comment": "Black counters." },
+            { "san": "g5", "comment": "Kicks the f6 knight." },
+            {
+              "san": "Nh5",
+              "comment": "Wait — moving the knight off f6 stops guarding d5! Instead of ...b4, this gives White a free hand.",
+              "highlights": [{ "square": "d5", "color": "red", "label": "Weak" }]
+            },
+            {
+              "san": "Nd5",
+              "comment": "Boom! White hops straight into the d5 hole attacking Be7 and dominating the centre.",
+              "arrows": [
+                { "from": "d5", "to": "e7", "color": "red" },
+                { "from": "d5", "to": "c7", "color": "amber" }
+              ]
+            },
+            {
+              "san": "Bxd5",
+              "comment": "Trading leaves Black missing the dark-square defender."
+            },
+            {
+              "san": "exd5",
+              "comment": "White opens the e-file and prepares Na5–c6 to clamp down completely on Black's queenside.",
+              "arrows": [{ "from": "b3", "to": "a5", "color": "amber" }]
+            }
+          ],
+          "takeaway": "In the Najdorf, d5 is only safe as long as your pieces keep fighting for it. Counterattack with ...b4 instead of passively drifting."
+        }
+      ],
+      "puzzles": [
+        {
+          "id": "puzzle-counterpunch-b4",
+          "title": "Don't Panic — Counter-Punch!",
+          "prompt": "White just pushed 12.g5 attacking your f6 knight. What is the sharp Najdorf idea that hits back immediately?",
+          "hint": "Look at White's knight on c3. Can your queenside pawn attack it right now?",
+          "setupMoves": [
+            "e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6",
+            "Be3", "e5", "Nb3", "Be6", "f3", "Be7", "Qd2", "O-O", "O-O-O", "Nbd7",
+            "g4", "b5", "g5"
+          ],
+          "solutionSan": "b4",
+          "sideToMove": "b",
+          "explanation": "12...b4! is the spirit of the Najdorf. Instead of passively retreating first, you attack White's c3 knight right back. If 13.gxf6 bxc3 14.Qxc3 Nxf6, Black keeps material even and blasts open White's king.",
+          "wrongMoveFeedback": "Good instinct to defend, but there's an even sharper reply. Attack White's c3 knight first before saving your own!",
+          "arrowsOnSolve": [
+            { "from": "b4", "to": "c3", "color": "green" },
+            { "from": "g5", "to": "f6", "color": "red" }
+          ]
+        },
+        {
+          "id": "puzzle-trap-queen",
+          "title": "Punish the Greedy Queen",
+          "prompt": "Black just grabbed the b2 pawn after 8.a3. Find the knight move that traps the Black queen completely.",
+          "hint": "Move your c3 knight to the rim where it attacks b2 and seals off b6 and c3.",
+          "setupMoves": [
+            "e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6",
+            "Bg5", "e6", "f4", "Qb6", "a3", "Qxb2"
+          ],
+          "solutionSan": "Na4",
+          "sideToMove": "w",
+          "explanation": "9.Na4! traps the Black queen on the spot. Every exit square is guarded: b5 by Bf1, b6 and c3 by Na4, a2 and a3 by Ra1, and b3 by Nd4.",
+          "wrongMoveFeedback": "Not quite. Look for a knight move from c3 that attacks the queen directly and shuts down its escape squares.",
+          "arrowsOnSolve": [
+            { "from": "a4", "to": "b2", "color": "green" },
+            { "from": "f1", "to": "b5", "color": "amber" }
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "id": "mistake-early-b5",
+          "title": "Playing ...b5 Before Developing",
+          "badHabit": "Rushing ...b5 on move 6 against Bc4 before getting your e6 shield and king safety in place.",
+          "whyItHurts": "Your rook on a8 and f7 pawn are still exposed. Against 6.Bc4, playing 6...b5? lets 7.Bd5 hit the a8 rook right away and force messy trades.",
+          "fixInstead": "Play 6...e6 first to blunt the bishop, then develop ...Be7 and castle before expanding on the queenside.",
+          "demoSetupMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6", "Bc4"],
+          "mistakeMove": "b5",
+          "punishmentMove": "Bd5",
+          "arrows": [{ "from": "d5", "to": "a8", "color": "red" }]
+        },
+        {
+          "id": "mistake-grabbing-pawns",
+          "title": "Grabbing Pawns With the Queen",
+          "badHabit": "Swinging the queen out early to snatch b2 just because it's unprotected.",
+          "whyItHurts": "In sharp lines like 6.Bg5 e6 7.f4 Qb6, grabbing b2 without knowing the exact reply walks right into Na4 traps or massive development leads for White.",
+          "fixInstead": "Stick to solid development (...Be7, ...Qc7, ...Nbd7) until you specifically study the Poisoned Pawn theory.",
+          "demoSetupMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6", "Bg5", "e6", "f4", "Qb6", "a3"],
+          "mistakeMove": "Qxb2",
+          "punishmentMove": "Na4",
+          "arrows": [{ "from": "a4", "to": "b2", "color": "red" }]
+        },
+        {
+          "id": "mistake-ignoring-attack",
+          "title": "Ignoring White's Kingside Attack",
+          "badHabit": "Retreating passively instead of launching your own counterplay when White pushes g4–g5.",
+          "whyItHurts": "In opposite-side castling, whoever blinks first loses. If you hide your knight on h5 and stop attacking the queenside, White walks into d5 and opens the h-file for free.",
+          "fixInstead": "Meet g5 with counter-strikes like ...b4! kicking the c3 knight, keeping the race neck and neck.",
+          "demoSetupMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6", "Be3", "e5", "Nb3", "Be6", "f3", "Be7", "Qd2", "O-O", "O-O-O", "Nbd7", "g4", "b5", "g5"],
+          "mistakeMove": "Nh5",
+          "punishmentMove": "Nd5",
+          "arrows": [{ "from": "d5", "to": "e7", "color": "red" }]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-a6-idea",
+          "type": "idea",
+          "question": "What is the main idea behind 5...a6, the signature Najdorf move?",
+          "setupMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3"],
+          "highlightMove": "a6",
+          "options": [
+            {
+              "label": "Stop Nb5 and Bb5, and prepare ...b5",
+              "detail": "Prevents White's annoying b5 jumps while laying the groundwork for queenside expansion.",
+              "isCorrect": true
+            },
+            {
+              "label": "Prepare ...Ra7 to protect the c7 square",
+              "detail": "Rook lifts on the 7th rank are not a standard move-5 idea.",
+              "isCorrect": false
+            },
+            {
+              "label": "Trade off White's f3 knight next turn",
+              "detail": "White's knight is on d4, not f3, and ...a6 does not attack it.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "5...a6 is multi-purpose: it takes away the b5 square from White's pieces (especially Nb5 targeting d6) and prepares the ...b5 queenside storm."
+        },
+        {
+          "id": "q-e5-idea",
+          "type": "idea",
+          "question": "Why does Black play 6...e5 against the English Attack (6.Be3)?",
+          "setupMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6", "Be3"],
+          "highlightMove": "e5",
+          "options": [
+            {
+              "label": "Kick the d4 knight and grab central space",
+              "detail": "Forces the knight back to b3 and opens the e6 square for Black's bishop.",
+              "isCorrect": true
+            },
+            {
+              "label": "Lock the centre permanently for a draw",
+              "detail": "The Najdorf is a sharp fighting opening — Black is aiming for counterplay, not a shutdown.",
+              "isCorrect": false
+            },
+            {
+              "label": "Stop White from ever playing g4",
+              "detail": "White still pushes g4 soon after; ...e5 fights in the centre, not on the g-file.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "6...e5 shoves the centralized knight back to b3, stakes a claim in the centre, and activates the c8 bishop toward e6."
+        },
+        {
+          "id": "q-bc4-plan",
+          "type": "plan",
+          "question": "White just played 6.Bc4 eyeing f7. What is your best plan here?",
+          "setupMoves": ["e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6", "Bc4"],
+          "options": [
+            {
+              "label": "Play ...e6 to blunt the bishop, then develop solidly",
+              "detail": "Shut down the a2–g8 diagonal before castling and pushing on the queenside.",
+              "isCorrect": true
+            },
+            {
+              "label": "Push ...e5 immediately to kick the d4 knight",
+              "detail": "Weakens d5 and leaves the f7 diagonal wide open for White's bishop.",
+              "isCorrect": false
+            },
+            {
+              "label": "Rush ...b5 right away on move 6",
+              "detail": "Walks straight into Bd5 hitting the rook on a8.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Against 6.Bc4, think safety first: 6...e6 shuts the bishop's eye on f7 and prepares ...Be7, ...O-O, and later queenside expansion."
+        },
+        {
+          "id": "q-race-plan",
+          "type": "plan",
+          "question": "Opposite-side castling is on the board and White pushes 12.g5. What plan wins the race?",
+          "setupMoves": [
+            "e4", "c5", "Nf3", "d6", "d4", "cxd4", "Nxd4", "Nf6", "Nc3", "a6",
+            "Be3", "e5", "Nb3", "Be6", "f3", "Be7", "Qd2", "O-O", "O-O-O", "Nbd7",
+            "g4", "b5", "g5"
+          ],
+          "options": [
+            {
+              "label": "Counter-punch with ...b4 to kick the c3 knight",
+              "detail": "Keep attacking White's side of the board so your counterplay arrives first.",
+              "isCorrect": true
+            },
+            {
+              "label": "Stop all queenside moves and build a pawn wall on h6",
+              "detail": "Giving White extra tempos on the kingside makes their attack crash through even faster.",
+              "isCorrect": false
+            },
+            {
+              "label": "Trade the queen for two minor pieces immediately",
+              "detail": "No sacrifice is needed or justified here — just run the race.",
+              "isCorrect": false
+            }
+          ],
+          "explanation": "Count who arrives first! 12...b4 kicks White's knight with tempo so you stay neck and neck in the attack."
+        }
+      ],
+      "modelGame": {
+        "title": "Model Game PGN Loader",
+        "pgn": null,
+        "placeholderNote": "No game is hardcoded here so every single move stays 100% verified. Paste any famous Najdorf PGN from Lichess or Chessgames below to step through it on the animated board.",
+        "suggestedGames": [
+          {
+            "players": "Kasparov vs. Topalov",
+            "event": "Wijk aan Zee, 1999",
+            "theme": "Famous attacking showcase (note: Pirc structure, search Najdorf classics by Kasparov or Fischer)"
+          },
+          {
+            "players": "Anand vs. Kasparov",
+            "event": "PCA World Championship, 1995",
+            "theme": "Classic Najdorf tension in the main lines"
+          },
+          {
+            "players": "Search 'Sicilian Najdorf' on Lichess Explorer",
+            "event": "Masters Database",
+            "theme": "Filter by 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kings-indian-defense",
+      "name": "King's Indian Defense",
+      "eco": "E60–E99",
+      "side": "black",
+      "risk": 5,
+      "aggression": "Razor-Sharp",
+      "unlocked": false,
+      "tagline": "Let White take the centre, lock it up, and launch a ferocious kingside pawn storm.",
+      "previewFen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5"
+    },
+    {
+      "id": "grunfeld-defense",
+      "name": "Grünfeld Defense",
+      "eco": "D70–D99",
+      "side": "black",
+      "risk": 4,
+      "aggression": "Aggressive",
+      "unlocked": false,
+      "tagline": "Challenge White's huge centre immediately with piece pressure and the ...c5 break.",
+      "previewFen": "rnbqk2r/ppp1ppbp/6p1/8/3PP3/2P5/P4PPP/R1BQKBNR w KQkq - 0 7"
+    },
+    {
+      "id": "ruy-lopez",
+      "name": "Ruy Lopez",
+      "eco": "C60–C99",
+      "side": "white",
+      "risk": 2,
+      "aggression": "Balanced",
+      "unlocked": false,
+      "tagline": "Classic long-term pressure against Black's centre starting with the b5 pin.",
+      "previewFen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6"
+    },
+    {
+      "id": "queens-gambit-declined",
+      "name": "Queen's Gambit Declined",
+      "eco": "D30–D69",
+      "side": "white",
+      "risk": 2,
+      "aggression": "Balanced",
+      "unlocked": false,
+      "tagline": "Commanding central grip and harmonious piece development against 1...d5.",
+      "previewFen": "rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5"
+    },
+    {
+      "id": "caro-kann-defense",
+      "name": "Caro-Kann Defense",
+      "eco": "B10–B19",
+      "side": "black",
+      "risk": 2,
+      "aggression": "Aggressive",
+      "unlocked": false,
+      "tagline": "A rock-solid pawn shell with active piece development outside the chain.",
+      "previewFen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5"
+    }
+  ]
+}
