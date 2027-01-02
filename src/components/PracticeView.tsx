@@ -642,6 +642,24 @@ const BlindfoldMode: React.FC<{
   const [feedbackTone, setFeedbackTone] = useState<'neutral' | 'good' | 'gentle'>('neutral');
   const [knightHelp, setKnightHelp] = useState<string | null>(null);
   const [pingSquares, setPingSquares] = useState<Square[]>([]);
+  const [isWaitingForWhite, setIsWaitingForWhite] = useState(false);
+  const whiteReplyTimerRef = useRef<number | null>(null);
+
+  const clearWhiteReplyTimer = () => {
+    if (whiteReplyTimerRef.current !== null) {
+      window.clearTimeout(whiteReplyTimerRef.current);
+      whiteReplyTimerRef.current = null;
+    }
+    setIsWaitingForWhite(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (whiteReplyTimerRef.current !== null) {
+        window.clearTimeout(whiteReplyTimerRef.current);
+      }
+    };
+  }, []);
 
   const currentFrame = frames[ply] ?? frames[0];
   const expectedMove = ply < moves.length ? moves[ply] : null;
@@ -649,7 +667,7 @@ const BlindfoldMode: React.FC<{
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!expectedMove || isDone) return;
+    if (!expectedMove || isDone || isWaitingForWhite) return;
     const raw = inputSan.trim();
     if (!raw) return;
 
@@ -682,10 +700,12 @@ const BlindfoldMode: React.FC<{
         setFeedbackTone('good');
         setFeedback(`Correct! ${formatPlyMoveLabel(nextPly, expectedMove.san)} — ${expectedMove.comment}`);
 
-        if (nextPly >= 5) onComplete();
-
-        // White responds automatically
-        window.setTimeout(() => {
+        // White responds automatically after a brief delay
+        clearWhiteReplyTimer();
+        setIsWaitingForWhite(true);
+        whiteReplyTimerRef.current = window.setTimeout(() => {
+          whiteReplyTimerRef.current = null;
+          setIsWaitingForWhite(false);
           const whitePly = nextPly + 1;
           if (whitePly <= moves.length) {
             setPly(whitePly);
@@ -717,12 +737,18 @@ const BlindfoldMode: React.FC<{
   };
 
   const reset = () => {
+    clearWhiteReplyTimer();
     setPly(1);
     setInputSan('');
     setKnightHelp(null);
     setPingSquares([]);
     setFeedbackTone('neutral');
     setFeedback('Reset to move 1 (after 1.e4). Type Black’s reply!');
+  };
+
+  const handleLevelChange = (nextLevel: BlindfoldLevel) => {
+    clearWhiteReplyTimer();
+    setLevel(nextLevel);
   };
 
   return (
@@ -753,7 +779,7 @@ const BlindfoldMode: React.FC<{
             <button
               key={lvl.id}
               type="button"
-              onClick={() => setLevel(lvl.id)}
+              onClick={() => handleLevelChange(lvl.id)}
               className={`flex-1 py-2 px-2.5 rounded-md text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                 level === lvl.id ? 'bg-[#262C37] text-white' : 'text-[#9CA3AF] hover:text-white'
               }`}
@@ -778,14 +804,14 @@ const BlindfoldMode: React.FC<{
               type="text"
               value={inputSan}
               onChange={(e) => setInputSan(e.target.value)}
-              disabled={isDone}
-              placeholder="Type SAN (e.g. c5, Nf6, a6)"
+              disabled={isDone || isWaitingForWhite}
+              placeholder={isWaitingForWhite ? 'White is responding...' : 'Type SAN (e.g. c5, Nf6, a6)'}
               autoComplete="off"
-              className="flex-1 h-10 rounded-lg bg-[#0E1013] border border-[#2D3440] px-3 text-sm font-mono text-white placeholder-[#5C6473] focus:outline-none focus:border-emerald-500"
+              className="flex-1 h-10 rounded-lg bg-[#0E1013] border border-[#2D3440] px-3 text-sm font-mono text-white placeholder-[#5C6473] focus:outline-none focus:border-emerald-500 disabled:opacity-50"
             />
             <button
               type="submit"
-              disabled={isDone}
+              disabled={isDone || isWaitingForWhite}
               className="h-10 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer disabled:opacity-40 whitespace-nowrap"
             >
               Play move
@@ -812,11 +838,12 @@ const BlindfoldMode: React.FC<{
               onMouseLeave={() => setPeekActive(false)}
               onTouchStart={() => setPeekActive(true)}
               onTouchEnd={() => setPeekActive(false)}
-              onClick={() => setPeekActive((p) => !p)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#1F242E] hover:bg-[#2A313E] text-xs font-medium text-[#E5E7EB] cursor-pointer"
+              onTouchCancel={() => setPeekActive(false)}
+              onBlur={() => setPeekActive(false)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#1F242E] hover:bg-[#2A313E] text-xs font-medium text-[#E5E7EB] cursor-pointer select-none"
             >
               <Eye className="w-3.5 h-3.5 text-emerald-400" />
-              {peekActive ? 'Hide board' : 'Peek'}
+              {peekActive ? 'Peeking...' : 'Hold to peek'}
             </button>
             <button
               type="button"

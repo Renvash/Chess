@@ -113,6 +113,17 @@ export function validateOpeningsCatalog(catalog: OpeningsCatalog): ValidationRep
           [...puzzle.setupMoves, puzzle.solutionSan],
           issues
         );
+        if (puzzle.altSolutionsSan) {
+          for (const altSan of puzzle.altSolutionsSan) {
+            checkedLines++;
+            checkedMoves += replayMoves(
+              opening.id,
+              `puzzle:${puzzle.id}:alt:${altSan}`,
+              [...puzzle.setupMoves, altSan],
+              issues
+            );
+          }
+        }
       }
     }
 

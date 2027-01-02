@@ -701,6 +701,7 @@ export const TrapsTab: React.FC<CommonBoardProps> = ({
   const [puzzleFen, setPuzzleFen] = useState('');
   const [puzzleLastMove, setPuzzleLastMove] = useState<{ from: string; to: string } | null>(null);
   const [puzzleStatus, setPuzzleStatus] = useState<'idle' | 'solved' | 'wrong'>('idle');
+  const [puzzleSolvedSan, setPuzzleSolvedSan] = useState<string>('');
   const [puzzleMessage, setPuzzleMessage] = useState('');
   const [showHint, setShowHint] = useState(false);
 
@@ -741,6 +742,7 @@ export const TrapsTab: React.FC<CommonBoardProps> = ({
     setPuzzleFen(last.fen);
     setPuzzleLastMove(last.lastMove);
     setPuzzleStatus('idle');
+    setPuzzleSolvedSan('');
     setPuzzleMessage('');
     setShowHint(false);
   };
@@ -756,10 +758,15 @@ export const TrapsTab: React.FC<CommonBoardProps> = ({
     const move = chess.move({ from, to, promotion: promotion || 'q' });
     if (!move) return false;
 
-    if (move.san === activePuzzle.solutionSan) {
+    const isCorrect =
+      move.san === activePuzzle.solutionSan ||
+      (activePuzzle.altSolutionsSan?.includes(move.san) ?? false);
+
+    if (isCorrect) {
       setPuzzleFen(chess.fen());
       setPuzzleLastMove({ from: move.from, to: move.to });
       setPuzzleStatus('solved');
+      setPuzzleSolvedSan(move.san);
       setPuzzleMessage(activePuzzle.explanation);
       playChessSound('success', soundEnabled);
       onMarkProgress('tab-traps');
@@ -969,7 +976,7 @@ export const TrapsTab: React.FC<CommonBoardProps> = ({
                 <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3.5 space-y-1.5">
                   <p className="text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
-                    Nailed it! ({activePuzzle.solutionSan})
+                    Nailed it! ({puzzleSolvedSan || activePuzzle.solutionSan})
                   </p>
                   <p className="text-xs text-[#D1D5DB] leading-relaxed">{puzzleMessage}</p>
                 </div>
@@ -1061,7 +1068,7 @@ export const MistakesTab: React.FC<{
 
       <div className="lg:col-span-7 space-y-3">
         <div className="space-y-1 pb-2">
-          <h2 className="text-xl font-bold text-white">3 mistakes players make most</h2>
+          <h2 className="text-xl font-bold text-white">Common mistakes to avoid</h2>
           <p className="text-sm text-[#9CA3AF]">
             Spot these early and you&apos;ll immediately survive the sharpest Najdorf games.
           </p>

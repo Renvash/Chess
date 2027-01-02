@@ -431,16 +431,7 @@ export default function App() {
       <footer className="border-t border-[#1A1F28] py-5 mt-12">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7280]">
           <span>Opening Arsenal · All lines validated with chess.js</span>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>Verify deeper theory with the Lichess Opening Explorer.</span>
-            <a
-              href="/opening-arsenal-review.md"
-              download="opening-arsenal-review.md"
-              className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors whitespace-nowrap"
-            >
-              Download source for review
-            </a>
-          </div>
+          <span>Verify deeper theory with the Lichess Opening Explorer.</span>
         </div>
       </footer>
     </div>

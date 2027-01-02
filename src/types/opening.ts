@@ -53,6 +53,7 @@ export interface TacticPuzzle {
   hint: string;
   setupMoves: string[];
   solutionSan: string;
+  altSolutionsSan?: string[];
   sideToMove: PieceColor;
   explanation: string;
   wrongMoveFeedback: string;
